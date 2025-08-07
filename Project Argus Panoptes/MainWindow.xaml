@@ -1,0 +1,73 @@
+﻿<Window x:Class="Project_Argus.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Project_Argus_Panoptes"
+        xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="650" Width="1000">
+
+    <DockPanel LastChildFill="True">
+        <!-- Optional top bar -->
+        <Border DockPanel.Dock="Top" Height="40" Background="#1e1e1e" BorderBrush="Cyan" BorderThickness="0,0,0,2">
+            <TextBlock Text="Project Argus Panoptes" 
+                       VerticalAlignment="Center" 
+                       Foreground="Cyan" 
+                       FontSize="20" 
+                       Margin="10,0"
+                       FontWeight="Bold"/>
+        </Border>
+
+        <!-- Main content area -->
+        <Grid>
+            <Grid.Background>
+                <ImageBrush ImageSource="/CyberPunkBkg-Overlay.png" Opacity="1" Stretch="UniformToFill"/>
+            </Grid.Background>
+
+            <Border BorderBrush="Red" BorderThickness="3" CornerRadius="4" Margin="10">
+                <TabControl 
+                    TabStripPlacement="Left"
+                    Background="Transparent"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Margin="5"
+                    Padding="5">
+
+                    <TabItem Header="Devices Check" Background="Transparent" BorderBrush="Red">
+                        <Border BorderBrush="Cyan" BorderThickness="2" CornerRadius="0" Margin="10" Padding="10">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" Background="#FF00262B">
+                                <StackPanel Margin="10" MinWidth="600">
+                                    <!-- Buttons -->
+                                    <WrapPanel Margin="0,0,0,10">
+                                        <Button Click="OpenSettings_Click" Content="Settings" Height="35" Width="140" Margin="0,0,10,0"/>
+                                        <Button Click="pingBtn_Click" Content="Ping Test" Height="35" Width="140"/>
+                                    </WrapPanel>
+
+                                    <!-- Ping Results -->
+                                    <StackPanel Orientation="Vertical" Margin="0,5">
+                                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                                            <Ellipse x:Name="status_Alpha" Width="16" Height="16" Fill="Gray" Margin="0,0,8,0"/>
+                                            <TextBlock x:Name="pingResults_Alpha" FontSize="16" Foreground="White" />
+                                        </StackPanel>
+
+                                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                                            <Ellipse x:Name="status_Bravo" Width="16" Height="16" Fill="Gray" Margin="0,0,8,0"/>
+                                            <TextBlock x:Name="pingResults_Bravo" FontSize="16" Foreground="White" />
+                                        </StackPanel>
+
+                                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                                            <Ellipse x:Name="status_Charlie" Width="16" Height="16" Fill="Gray" Margin="0,0,8,0"/>
+                                            <TextBlock x:Name="pingResults_Charlie" FontSize="16" Foreground="White" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+                    </TabItem>
+                </TabControl>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>
+

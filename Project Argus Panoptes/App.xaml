@@ -1,0 +1,92 @@
+﻿<Application x:Class="Project_Argus_Panoptes.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Project_Argus_Panoptes"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        
+        <FontFamily x:Key="AudiowideFont">/YourAssemblyName;component/Fonts/#Audiowide</FontFamily>
+        <FontFamily x:Key="VT323Font">/YourAssemblyName;component/Fonts/#VT323</FontFamily>
+        
+    
+        <!-- Default Font -->
+        <FontFamily x:Key="OrbitronFont">/Project_Argus_Panoptes;component/Fonts/#Orbitron</FontFamily>
+
+        <!-- Set Global Font for All Controls -->
+        <Style TargetType="{x:Type Control}">
+            <Setter Property="FontFamily" Value="{StaticResource OrbitronFont}"/>
+        </Style>
+
+
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="Cyan"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Cyan"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <!-- Use a Polygon to simulate cut corners -->
+                            <Path x:Name="borderPath"
+                          Stroke="{TemplateBinding BorderBrush}"
+                          StrokeThickness="{TemplateBinding BorderThickness}">
+                                <Path.Fill>
+                                    <SolidColorBrush Color="Transparent"/>
+                                </Path.Fill>
+                                <Path.Data>
+                                    <!-- Button shape: cut top-left and bottom-right corners -->
+                                    <PathGeometry>
+                                        <PathFigure StartPoint="10,0">
+                                            <LineSegment Point="190,0" />
+                                            <!-- Top-right -->
+                                            <LineSegment Point="200,10" />
+                                            <!-- Bottom-right corner cut -->
+                                            <LineSegment Point="200,40" />
+                                            <!-- Bottom edge -->
+                                            <LineSegment Point="10,40" />
+                                            <!-- Bottom-left -->
+                                            <LineSegment Point="0,30" />
+                                            <!-- Top-left corner cut -->
+                                            <LineSegment Point="0,10" />
+                                            <!-- Left edge -->
+                                            <LineSegment Point="10,0" />
+                                            <!-- Close path -->
+                                        </PathFigure>
+                                    </PathGeometry>
+                                </Path.Data>
+                                <Path.Effect>
+                                    <DropShadowEffect Color="Cyan" BlurRadius="10" ShadowDepth="0"/>
+                                </Path.Effect>
+                            </Path>
+
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <!-- Hover: background = border, foreground = black -->
+                                <Setter TargetName="borderPath" Property="Fill" Value="{Binding BorderBrush, RelativeSource={RelativeSource TemplatedParent}}"/>
+                                <Setter Property="Foreground" Value="Black"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <!-- Click: slight scale down -->
+                                <Setter Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="0.95" ScaleY="0.95"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Application.Resources>
+
+</Application>

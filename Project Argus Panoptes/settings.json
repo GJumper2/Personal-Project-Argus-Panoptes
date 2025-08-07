@@ -1,0 +1,10 @@
+{
+  "PingSettings": {
+    "AlphaIP": "192.168.1.10",
+    "BravoIP": "192.168.1.11",
+    "CharlieIP": "192.168.1.12",
+    "AlphaName": "Alpha Machine",
+    "BravoName": "Bravo Machine",
+    "CharlieName": "Charlie Machine"
+  }
+}
